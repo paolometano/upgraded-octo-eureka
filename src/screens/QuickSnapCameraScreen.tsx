@@ -1,16 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  BookImage,
   CameraOff,
-  Image as ImageIcon,
   RefreshCw,
   RotateCcw,
-  Send,
-  Sparkles,
   SwitchCamera,
   X,
   Zap,
 } from 'lucide-react';
+import {
+  OurlyMemoriesAlbumIcon,
+  OurlySendIcon,
+  OurlySparklesIcon,
+} from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import { useOurlyAi } from '../context/OurlyAiContext';
@@ -220,7 +221,7 @@ export const QuickSnapCameraScreen: React.FC<QuickSnapCameraScreenProps> = ({
                 {aiState.captionLoading ? (
                   <RefreshCw size={16} className="animate-spin" />
                 ) : (
-                  <Sparkles size={16} />
+                  <OurlySparklesIcon size={17} />
                 )}
                 <span>AI</span>
               </button>
@@ -254,7 +255,7 @@ export const QuickSnapCameraScreen: React.FC<QuickSnapCameraScreenProps> = ({
                 className="h-12 rounded-[18px] inline-flex items-center justify-center gap-1.5 text-[14px] font-semibold cursor-pointer"
                 style={{ border: '1px solid var(--outline)' }}
               >
-                <Send size={16} />
+                <OurlySendIcon size={16} />
                 <span>Chat Only</span>
               </button>
               <button
@@ -264,7 +265,7 @@ export const QuickSnapCameraScreen: React.FC<QuickSnapCameraScreenProps> = ({
                 className="h-12 rounded-[18px] inline-flex items-center justify-center gap-1.5 text-[14px] font-semibold cursor-pointer"
                 style={{ border: '1px solid var(--outline)' }}
               >
-                <BookImage size={16} />
+                <OurlyMemoriesAlbumIcon size={17} />
                 <span>Memory Only</span>
               </button>
             </div>
@@ -307,7 +308,7 @@ export const QuickSnapCameraScreen: React.FC<QuickSnapCameraScreenProps> = ({
                 color: 'var(--on-primary)',
               }}
             >
-              <ImageIcon size={18} />
+              <OurlyMemoriesAlbumIcon size={18} />
               <span>Pick from Gallery</span>
             </button>
           </div>
@@ -340,7 +341,7 @@ export const QuickSnapCameraScreen: React.FC<QuickSnapCameraScreenProps> = ({
           title="Gallery"
           className="w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center cursor-pointer"
         >
-          <ImageIcon size={21} />
+          <OurlyMemoriesAlbumIcon size={21} />
         </button>
 
         <button

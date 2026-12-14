@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Calendar, CalendarCheck, MapPin, Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
+import { OurlyPinSpotIcon, OurlyPlanCalendarIcon } from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import {
@@ -88,7 +89,7 @@ export const PlansSection: React.FC<{ space: CoupleSpace }> = ({ space }) => {
       <div className="flex-1 overflow-y-auto px-4 pt-1 pb-24">
         {filtered.length === 0 ? (
           <OurlyEmptyState
-            icon={<CalendarCheck size={30} />}
+            icon={<OurlyPlanCalendarIcon size={32} />}
             title="No plans yet"
             subtitle="Add upcoming dates, weekend trips, or little errands to look forward to together."
             actionLabel="Create First Plan"
@@ -129,7 +130,7 @@ export const PlansSection: React.FC<{ space: CoupleSpace }> = ({ space }) => {
                           color: 'var(--on-surface-variant)',
                         }}
                       >
-                        <Calendar size={12} style={{ color: 'var(--primary)' }} />
+                        <OurlyPlanCalendarIcon size={13} style={{ color: 'var(--primary)' }} />
                         {plan.scheduledTime
                           ? `${plan.scheduledDate} · ${plan.scheduledTime}`
                           : plan.scheduledDate}
@@ -142,7 +143,7 @@ export const PlansSection: React.FC<{ space: CoupleSpace }> = ({ space }) => {
                             color: 'var(--on-surface-variant)',
                           }}
                         >
-                          <MapPin size={12} style={{ color: 'var(--primary)' }} />
+                          <OurlyPinSpotIcon size={13} style={{ color: 'var(--primary)' }} />
                           {plan.location}
                         </span>
                       )}

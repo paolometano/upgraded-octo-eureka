@@ -1,20 +1,16 @@
 import React, { useRef, useState } from 'react';
+import { ArrowLeft, Copy, Link2Off, LogOut, Share2 } from 'lucide-react';
 import {
-  ArrowLeft,
-  Bell,
-  BookImage,
-  Cake,
-  CalendarCheck,
-  Camera,
-  Copy,
-  Film,
-  Heart,
-  Link2Off,
-  LogOut,
-  Share2,
-  Smile,
-  StickyNote,
-} from 'lucide-react';
+  OurlyBellIcon,
+  OurlyCameraIcon,
+  OurlyHeartIcon,
+  OurlyLoveNoteIcon,
+  OurlyMemoriesAlbumIcon,
+  OurlyMilestoneCakeIcon,
+  OurlyPlanCalendarIcon,
+  OurlySmileMoodIcon,
+  OurlyWatchFilmIcon,
+} from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import {
@@ -37,19 +33,19 @@ import {
 function iconForNotification(type: NotificationType) {
   switch (type) {
     case 'mood':
-      return <Smile size={19} />;
+      return <OurlySmileMoodIcon size={20} />;
     case 'plan':
-      return <CalendarCheck size={19} />;
+      return <OurlyPlanCalendarIcon size={20} />;
     case 'memory':
-      return <BookImage size={19} />;
+      return <OurlyMemoriesAlbumIcon size={20} />;
     case 'watch':
-      return <Film size={19} />;
+      return <OurlyWatchFilmIcon size={20} />;
     case 'note':
-      return <StickyNote size={19} />;
+      return <OurlyLoveNoteIcon size={20} />;
     case 'milestone':
-      return <Cake size={19} />;
+      return <OurlyMilestoneCakeIcon size={20} />;
     default:
-      return <Heart size={19} />;
+      return <OurlyHeartIcon size={20} filled />;
   }
 }
 
@@ -91,7 +87,7 @@ export const NotificationsScreen: React.FC<{
         <div className="max-w-[680px] mx-auto px-4 py-3">
           {notifications.length === 0 ? (
             <OurlyEmptyState
-              icon={<Bell size={30} />}
+              icon={<OurlyBellIcon size={32} />}
               title="Quiet for now"
               subtitle="Mood check-ins, warm nudges, new plans, and memories will appear here."
             />
@@ -267,7 +263,7 @@ export const SettingsScreen: React.FC<{
                     color: 'var(--primary)',
                   }}
                 >
-                  <Camera size={16} />
+                  <OurlyCameraIcon size={17} />
                   <span>Change Photo</span>
                 </button>
               </div>

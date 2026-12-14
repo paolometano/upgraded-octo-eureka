@@ -1,5 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { BookImage, Camera, Heart, ImagePlus, Trash2 } from 'lucide-react';
+import { ImagePlus, Trash2 } from 'lucide-react';
+import {
+  OurlyCameraIcon,
+  OurlyHeartIcon,
+  OurlyMemoriesAlbumIcon,
+} from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import { type CoupleSpace, todayIsoDate } from '../models/ourlyModels';
@@ -72,7 +77,7 @@ export const MemoriesSection: React.FC<MemoriesSectionProps> = ({
       <div className="flex-1 overflow-y-auto px-4 pt-1 pb-28">
         {memories.length === 0 ? (
           <OurlyEmptyState
-            icon={<BookImage size={30} />}
+            icon={<OurlyMemoriesAlbumIcon size={32} />}
             assetImage="/assets/images/memories_empty.jpg"
             title="Start your keepsake journal"
             subtitle="Capture candid Quick Snaps or favorite photos with stories to revisit anytime."
@@ -119,7 +124,7 @@ export const MemoriesSection: React.FC<MemoriesSectionProps> = ({
                               : 'var(--on-surface-variant)',
                           }}
                         >
-                          <Heart size={19} fill={mem.favorite ? 'currentColor' : 'none'} />
+                          <OurlyHeartIcon size={20} filled={mem.favorite} />
                         </button>
                         <button
                           type="button"
@@ -167,7 +172,7 @@ export const MemoriesSection: React.FC<MemoriesSectionProps> = ({
             border: '1px solid var(--outline)',
           }}
         >
-          <Camera size={20} />
+          <OurlyCameraIcon size={21} />
         </button>
         <button
           type="button"

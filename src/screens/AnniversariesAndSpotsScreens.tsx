@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Cake, LocateFixed, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
+import { OurlyGpsIcon, OurlyMilestoneCakeIcon } from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import {
@@ -94,7 +95,7 @@ export const AnniversariesScreen: React.FC<{
 
           {anniversaries.length === 0 ? (
             <OurlyEmptyState
-              icon={<Cake size={30} />}
+              icon={<OurlyMilestoneCakeIcon size={32} />}
               title="No milestones yet"
               subtitle="Add anniversaries, monthsaries, birthdays, or your next reunion date."
               actionLabel="Add Milestone"
@@ -334,7 +335,7 @@ export const SavedSpotsScreen: React.FC<{
                   color: 'var(--primary)',
                 }}
               >
-                <LocateFixed size={18} />
+                <OurlyGpsIcon size={18} locked />
                 <span>Use Current GPS Coordinates</span>
               </button>
 

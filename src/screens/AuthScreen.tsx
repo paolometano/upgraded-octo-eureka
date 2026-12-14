@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
-import { BookOpen, MapPin, MessageCircle, User } from 'lucide-react';
+import { User } from 'lucide-react';
 import { PRESET_GOOGLE_ACCOUNTS, ourlyRepository } from '../data/ourlyRepository';
 import type { AuthUser } from '../models/ourlyModels';
 import { BottomSheetModal, EditorialCard, ErrorBanner } from '../components/OurlyWidgets';
+import {
+  OurlyBrandMark,
+  OurlyChatHeartIcon,
+  OurlyPinSpotIcon,
+  OurlySharedJournalIcon,
+} from '../components/OurlyIcons';
 
 export const AuthScreen: React.FC = () => {
   const [signingIn, setSigningIn] = useState(false);
@@ -29,15 +35,23 @@ export const AuthScreen: React.FC = () => {
       style={{ backgroundColor: 'var(--bg-scaffold)' }}
     >
       <div className="w-full max-w-[460px] flex flex-col">
-        <div className="overflow-hidden rounded-[28px] aspect-[16/10] w-full mb-6">
-          <img
-            src="/assets/images/welcome_hero.jpg"
-            alt="Ourly warm welcome"
-            className="w-full h-full object-cover"
-          />
+        <div className="relative mb-6">
+          <div className="overflow-hidden rounded-[28px] aspect-[16/10] w-full">
+            <img
+              src="/assets/images/welcome_hero.jpg"
+              alt="Ourly warm welcome"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div
+            className="absolute -bottom-5 left-1/2 -translate-x-1/2 p-1 rounded-[18px] shadow-md"
+            style={{ backgroundColor: 'var(--bg-scaffold)' }}
+          >
+            <OurlyBrandMark size={44} />
+          </div>
         </div>
 
-        <h1 className="font-editorial text-[26px] font-bold text-center">
+        <h1 className="font-editorial text-[26px] font-bold text-center mt-2">
           Your quiet corner for two
         </h1>
         <p
@@ -49,17 +63,17 @@ export const AuthScreen: React.FC = () => {
 
         <div className="mt-6 flex flex-col gap-3">
           <FeatureTile
-            icon={<MessageCircle size={22} />}
+            icon={<OurlyChatHeartIcon size={22} active />}
             title="Private shared chat & nudges"
             subtitle="Replies, reactions, Quick Snap photos, and mood check-ins"
           />
           <FeatureTile
-            icon={<BookOpen size={22} />}
+            icon={<OurlySharedJournalIcon size={22} active />}
             title="Plans, notes & keepsake memories"
             subtitle="Collect your dates, letters, and milestones in one place"
           />
           <FeatureTile
-            icon={<MapPin size={22} />}
+            icon={<OurlyPinSpotIcon size={22} />}
             title="Stay close across any distance"
             subtitle="Live GPS partner map, countdowns, AI Companion, and Watch Together"
           />

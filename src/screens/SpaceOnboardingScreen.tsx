@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
-import { Calendar, Heart, Home, KeyRound, LogOut, User } from 'lucide-react';
+import { Home, LogOut, User } from 'lucide-react';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import { todayIsoDate } from '../models/ourlyModels';
 import { EditorialCard, ErrorBanner, SegmentedSwitch } from '../components/OurlyWidgets';
+import {
+  OurlyBrandMark,
+  OurlyKeyIcon,
+  OurlyPlanCalendarIcon,
+  OurlyUsHeartsIcon,
+} from '../components/OurlyIcons';
 
 export const SpaceOnboardingScreen: React.FC = () => {
   const { authUser, profile } = useOurly();
@@ -44,7 +50,10 @@ export const SpaceOnboardingScreen: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-scaffold)' }}>
       <header className="h-14 px-4 flex items-center justify-between max-w-3xl w-full mx-auto">
-        <span className="font-editorial text-[22px] font-semibold">Ourly</span>
+        <div className="flex items-center gap-2.5">
+          <OurlyBrandMark size={30} />
+          <span className="font-editorial text-[22px] font-semibold">Ourly</span>
+        </div>
         <button
           type="button"
           onClick={() => ourlyRepository.signOut()}
@@ -71,8 +80,8 @@ export const SpaceOnboardingScreen: React.FC = () => {
                 setError(null);
               }}
               options={[
-                { value: 'create', label: 'Create Space', icon: <Heart size={16} /> },
-                { value: 'join', label: 'Join with Code', icon: <KeyRound size={16} /> },
+                { value: 'create', label: 'Create Space', icon: <OurlyUsHeartsIcon size={17} active={mode === 'create'} /> },
+                { value: 'join', label: 'Join with Code', icon: <OurlyKeyIcon size={17} /> },
               ]}
             />
           </div>
@@ -127,7 +136,7 @@ export const SpaceOnboardingScreen: React.FC = () => {
                         Together since (YYYY-MM-DD)
                       </label>
                       <div className="relative">
-                        <Calendar
+                        <OurlyPlanCalendarIcon
                           size={17}
                           className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                           style={{ color: 'var(--on-surface-variant)' }}
@@ -148,7 +157,7 @@ export const SpaceOnboardingScreen: React.FC = () => {
                       6-character invite code
                     </label>
                     <div className="relative">
-                      <KeyRound
+                      <OurlyKeyIcon
                         size={17}
                         className="absolute left-3.5 top-1/2 -translate-y-1/2"
                         style={{ color: 'var(--on-surface-variant)' }}

@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
-import { BookImage, CalendarCheck2, Camera, StickyNote } from 'lucide-react';
 import type { CoupleSpace } from '../models/ourlyModels';
 import { SegmentedSwitch } from '../components/OurlyWidgets';
+import {
+  OurlyCameraIcon,
+  OurlyLoveNoteIcon,
+  OurlyMemoriesAlbumIcon,
+  OurlyPlanCalendarIcon,
+} from '../components/OurlyIcons';
 import { PlansSection } from './PlansSection';
 import { NotesSection } from './NotesSection';
 import { MemoriesSection } from './MemoriesSection';
@@ -32,7 +37,7 @@ export const SharedHubScreen: React.FC<SharedHubScreenProps> = ({
             aria-label="Quick Snap Memory"
             className="p-2 rounded-full cursor-pointer hover:opacity-80"
           >
-            <Camera size={22} />
+            <OurlyCameraIcon size={22} />
           </button>
         )}
       </header>
@@ -42,9 +47,9 @@ export const SharedHubScreen: React.FC<SharedHubScreenProps> = ({
           value={selectedTab}
           onChange={setSelectedTab}
           options={[
-            { value: 'plans', label: 'Plans', icon: <CalendarCheck2 size={16} /> },
-            { value: 'notes', label: 'Notes', icon: <StickyNote size={16} /> },
-            { value: 'memories', label: 'Memories', icon: <BookImage size={16} /> },
+            { value: 'plans', label: 'Plans', icon: <OurlyPlanCalendarIcon size={17} /> },
+            { value: 'notes', label: 'Notes', icon: <OurlyLoveNoteIcon size={17} /> },
+            { value: 'memories', label: 'Memories', icon: <OurlyMemoriesAlbumIcon size={17} /> },
           ]}
         />
       </div>

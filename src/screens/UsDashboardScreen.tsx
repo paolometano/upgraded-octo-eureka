@@ -1,15 +1,13 @@
 import React from 'react';
+import { ChevronRight, Copy, Share2 } from 'lucide-react';
 import {
-  Bell,
-  Cake,
-  ChevronRight,
-  Copy,
-  Film,
-  Flame,
-  Heart,
-  Share2,
-  Sparkles,
-} from 'lucide-react';
+  OurlyBellIcon,
+  OurlyFlameIcon,
+  OurlyHeartIcon,
+  OurlyMilestoneCakeIcon,
+  OurlySparklesIcon,
+  OurlyWatchFilmIcon,
+} from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import {
@@ -126,7 +124,7 @@ export const UsDashboardScreen: React.FC<UsDashboardScreenProps> = ({
               color: 'var(--on-primary-container)',
             }}
           >
-            <Flame size={14} style={{ color: 'var(--primary)' }} />
+            <OurlyFlameIcon size={15} style={{ color: 'var(--primary)' }} />
             {space.streakCount}
           </span>
         </div>
@@ -138,7 +136,7 @@ export const UsDashboardScreen: React.FC<UsDashboardScreenProps> = ({
             aria-label="Notifications"
             className="relative p-2 rounded-full cursor-pointer hover:opacity-80"
           >
-            <Bell size={22} />
+            <OurlyBellIcon size={22} />
             {unreadCount > 0 && (
               <span
                 className="absolute top-1 right-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none"
@@ -246,7 +244,7 @@ export const UsDashboardScreen: React.FC<UsDashboardScreenProps> = ({
               onClick={onOpenAnniversaries}
               bgColor="color-mix(in srgb, var(--primary-container) 45%, transparent)"
             >
-              <Heart size={22} fill="currentColor" style={{ color: 'var(--primary)' }} />
+              <OurlyHeartIcon size={23} filled style={{ color: 'var(--primary)' }} />
               <div
                 className="font-editorial text-[32px] font-bold leading-tight mt-3"
                 style={{ color: 'var(--primary)' }}
@@ -262,7 +260,7 @@ export const UsDashboardScreen: React.FC<UsDashboardScreenProps> = ({
               onClick={onOpenAnniversaries}
               bgColor="color-mix(in srgb, var(--secondary-container) 55%, transparent)"
             >
-              <Cake size={22} style={{ color: 'var(--secondary)' }} />
+              <OurlyMilestoneCakeIcon size={23} style={{ color: 'var(--secondary)' }} />
               <div
                 className="font-editorial text-[32px] font-bold leading-tight mt-3"
                 style={{ color: 'var(--secondary)' }}
@@ -315,7 +313,7 @@ export const UsDashboardScreen: React.FC<UsDashboardScreenProps> = ({
                     border: '1px solid var(--outline)',
                   }}
                 >
-                  <Heart size={14} style={{ color: 'var(--primary)' }} />
+                  <OurlyHeartIcon size={15} style={{ color: 'var(--primary)' }} />
                   <span>{nudge}</span>
                 </button>
               ))}
@@ -332,7 +330,7 @@ export const UsDashboardScreen: React.FC<UsDashboardScreenProps> = ({
                   color: 'var(--tertiary)',
                 }}
               >
-                <Film size={22} />
+                <OurlyWatchFilmIcon size={23} />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-[16px] font-semibold">Watch Together & Activities</div>
@@ -360,7 +358,7 @@ export const UsDashboardScreen: React.FC<UsDashboardScreenProps> = ({
                   color: 'var(--on-primary)',
                 }}
               >
-                <Sparkles size={22} />
+                <OurlySparklesIcon size={23} />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-[16px] font-semibold">Ourly AI Companion</div>

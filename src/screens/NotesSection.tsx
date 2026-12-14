@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, Pencil, Pin, Trash2 } from 'lucide-react';
+import { Pencil, Pin, Trash2 } from 'lucide-react';
+import { OurlyLoveNoteIcon } from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import {
@@ -58,7 +59,7 @@ export const NotesSection: React.FC<{ space: CoupleSpace }> = ({ space }) => {
       <div className="flex-1 overflow-y-auto px-4 pt-1 pb-24">
         {notes.length === 0 ? (
           <OurlyEmptyState
-            icon={<Mail size={30} />}
+            icon={<OurlyLoveNoteIcon size={32} />}
             title="Leave a little letter"
             subtitle="Keep grocery lists, sweet reminders, or late-night notes pinned in warm stationery."
             actionLabel="Write First Note"

@@ -1,0 +1,23 @@
+{
+  "name": "Ourly",
+  "short_name": "Ourly",
+  "description": "A private warm editorial space for two partners.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6F2",
+  "theme_color": "#B84A62",
+  "icons": [
+    {
+      "src": "/assets/images/ourly-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/app_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

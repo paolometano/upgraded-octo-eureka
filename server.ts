@@ -29,7 +29,8 @@ const TRANSIENT_PHRASES = [
 ];
 
 function getAiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+  const apiKey =
+    process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.API_KEY;
   if (!apiKey) {
     throw new Error(
       'GEMINI_API_KEY is not configured. Please check your API key in Settings > Secrets.',

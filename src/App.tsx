@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { BookMarked, Compass, Heart, MessageCircle } from 'lucide-react';
+import {
+  OurlyBrandMark,
+  OurlyChatHeartIcon,
+  OurlyMapCompassIcon,
+  OurlySharedJournalIcon,
+  OurlyUsHeartsIcon,
+} from './components/OurlyIcons';
 import { OurlyProvider, useOurly } from './context/OurlyContext';
 import { OurlyAiProvider } from './context/OurlyAiContext';
 import { AuthScreen } from './screens/AuthScreen';
@@ -28,12 +34,12 @@ type SubRoute =
 const DESTINATIONS: Array<{
   id: MainTab;
   label: string;
-  icon: React.ReactNode;
+  renderIcon: (active: boolean) => React.ReactNode;
 }> = [
-  { id: 'home', label: 'Home', icon: <Compass size={22} /> },
-  { id: 'us', label: 'Us', icon: <Heart size={22} /> },
-  { id: 'chat', label: 'Chat', icon: <MessageCircle size={22} /> },
-  { id: 'shared', label: 'Shared', icon: <BookMarked size={22} /> },
+  { id: 'home', label: 'Home', renderIcon: (active) => <OurlyMapCompassIcon size={22} active={active} /> },
+  { id: 'us', label: 'Us', renderIcon: (active) => <OurlyUsHeartsIcon size={22} active={active} /> },
+  { id: 'chat', label: 'Chat', renderIcon: (active) => <OurlyChatHeartIcon size={22} active={active} /> },
+  { id: 'shared', label: 'Shared', renderIcon: (active) => <OurlySharedJournalIcon size={22} active={active} /> },
 ];
 
 const OurlyRootGate: React.FC = () => {
@@ -155,11 +161,9 @@ const OurlyRootGate: React.FC = () => {
             borderRight: '1px solid var(--outline-variant)',
           }}
         >
-          <img
-            src="/assets/images/app_icon.png"
-            alt="Ourly"
-            className="w-10 h-10 rounded-[14px] mb-2"
-          />
+          <div className="mb-2 rounded-[14px] shadow-sm">
+            <OurlyBrandMark size={40} />
+          </div>
           {DESTINATIONS.map((dest) => {
             const active = selectedTab === dest.id;
             return (
@@ -176,7 +180,7 @@ const OurlyRootGate: React.FC = () => {
                     color: active ? 'var(--primary)' : 'var(--on-surface-variant)',
                   }}
                 >
-                  {dest.icon}
+                  {dest.renderIcon(active)}
                 </span>
                 <span
                   className="text-[12px]"
@@ -219,7 +223,7 @@ const OurlyRootGate: React.FC = () => {
                     color: active ? 'var(--primary)' : 'var(--on-surface-variant)',
                   }}
                 >
-                  {dest.icon}
+                  {dest.renderIcon(active)}
                 </span>
                 <span
                   className="text-[12px]"

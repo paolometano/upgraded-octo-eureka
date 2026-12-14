@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ourlyBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C85A72" />
+      <stop offset="100%" stop-color="#A63D55" />
+    </linearGradient>
+    <linearGradient id="ourlyGlow" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDFB" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFDFB" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#ourlyBg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="17.25" stroke="#FADCE2" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#ourlyGlow)" />
+  <!-- Left heart (warm cream) -->
+  <path
+    d="M27.2 44.5C27.2 44.5 14 35.8 14 25.4C14 20.6 17.7 17 22.1 17C24.8 17 27.1 18.4 28.4 20.5C29.7 18.4 32 17 34.7 17C39.1 17 42.8 20.6 42.8 25.4C42.8 31.1 38.2 36.7 33.4 40.5"
+    fill="#FFFDFB"
+    fill-opacity="0.16"
+    stroke="#FFFDFB"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Right interlocking heart (blush cream) -->
+  <path
+    d="M36.8 46.8C36.8 46.8 50 38.1 50 27.7C50 22.9 46.3 19.3 41.9 19.3C39.2 19.3 36.9 20.7 35.6 22.8C34.3 20.7 32 19.3 29.3 19.3C24.9 19.3 21.2 22.9 21.2 27.7C21.2 34.3 28.4 40.8 36.8 46.8Z"
+    fill="#FADCE2"
+    fill-opacity="0.28"
+    stroke="#FADCE2"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

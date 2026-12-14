@@ -1,16 +1,12 @@
 import React, { useState } from 'react';
+import { ArrowLeft, CalendarPlus, ListPlus, RefreshCw, Trash2 } from 'lucide-react';
 import {
-  ArrowLeft,
-  CalendarPlus,
-  Heart,
-  ListPlus,
-  MessageSquare,
-  RefreshCw,
-  Send,
-  Sparkles,
-  StickyNote,
-  Trash2,
-} from 'lucide-react';
+  OurlyChatHeartIcon,
+  OurlyHeartIcon,
+  OurlyLoveNoteIcon,
+  OurlySendIcon,
+  OurlySparklesIcon,
+} from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import { useOurlyAi } from '../context/OurlyAiContext';
@@ -158,9 +154,9 @@ export const OurlyAiCompanionScreen: React.FC<{
           value={tab}
           onChange={setTab}
           options={[
-            { value: 'dateIdeas', label: 'Date Ideas', icon: <Sparkles size={15} /> },
-            { value: 'dailySpark', label: 'Daily Spark', icon: <Heart size={15} /> },
-            { value: 'askAi', label: 'Ask AI', icon: <MessageSquare size={15} /> },
+            { value: 'dateIdeas', label: 'Date Ideas', icon: <OurlySparklesIcon size={16} /> },
+            { value: 'dailySpark', label: 'Daily Spark', icon: <OurlyHeartIcon size={16} /> },
+            { value: 'askAi', label: 'Ask AI', icon: <OurlyChatHeartIcon size={16} active={tab === 'askAi'} /> },
           ]}
         />
       </div>
@@ -206,7 +202,7 @@ export const OurlyAiCompanionScreen: React.FC<{
                 {aiState.dateIdeasLoading ? (
                   <RefreshCw size={18} className="animate-spin" />
                 ) : (
-                  <Sparkles size={18} />
+                  <OurlySparklesIcon size={18} />
                 )}
                 <span>
                   {aiState.dateIdeasLoading ? 'Dreaming up ideas...' : 'Generate 3 Tailored Ideas'}
@@ -322,7 +318,7 @@ export const OurlyAiCompanionScreen: React.FC<{
                   color: 'var(--on-primary)',
                 }}
               >
-                <Sparkles size={18} />
+                <OurlySparklesIcon size={18} />
                 <span>Craft {selectedSpark}</span>
               </button>
             </EditorialCard>
@@ -359,7 +355,7 @@ export const OurlyAiCompanionScreen: React.FC<{
                         color: 'var(--on-primary)',
                       }}
                     >
-                      <Send size={16} />
+                      <OurlySendIcon size={16} />
                       <span>Send to Chat</span>
                     </button>
                     <button
@@ -376,7 +372,7 @@ export const OurlyAiCompanionScreen: React.FC<{
                       className="h-11 rounded-[18px] inline-flex items-center justify-center gap-1.5 text-[14px] font-semibold cursor-pointer"
                       style={{ border: '1px solid var(--outline)' }}
                     >
-                      <StickyNote size={16} />
+                      <OurlyLoveNoteIcon size={16} />
                       <span>Save Note</span>
                     </button>
                   </div>
@@ -394,7 +390,7 @@ export const OurlyAiCompanionScreen: React.FC<{
             {aiState.chatMessages.length === 0 && !aiState.chatStreamingText ? (
               <div className="h-full flex items-center justify-center">
                 <OurlyEmptyState
-                  icon={<Sparkles size={30} />}
+                  icon={<OurlySparklesIcon size={32} />}
                   title="Ask your relationship companion"
                   subtitle="Brainstorm anniversary surprises, long-distance rituals, or thoughtful replies."
                 />
@@ -430,7 +426,7 @@ export const OurlyAiCompanionScreen: React.FC<{
                           className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold cursor-pointer hover:opacity-80"
                           style={{ color: 'var(--primary)' }}
                         >
-                          <Send size={13} />
+                          <OurlySendIcon size={14} />
                           <span>Share to Chat</span>
                         </button>
                       )}
@@ -480,7 +476,7 @@ export const OurlyAiCompanionScreen: React.FC<{
               {aiState.chatLoading ? (
                 <RefreshCw size={18} className="animate-spin" />
               ) : (
-                <Send size={18} />
+                <OurlySendIcon size={18} />
               )}
             </button>
           </form>

@@ -1,14 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Copy, Reply, Trash2, X } from 'lucide-react';
 import {
-  Camera,
-  Copy,
-  Image as ImageIcon,
-  MessageCircle,
-  Reply,
-  Send,
-  Trash2,
-  X,
-} from 'lucide-react';
+  OurlyCameraIcon,
+  OurlyChatHeartIcon,
+  OurlyMemoriesAlbumIcon,
+  OurlySendIcon,
+} from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import {
@@ -114,7 +111,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
           {messages.length === 0 ? (
             <div className="h-full flex items-center justify-center">
               <OurlyEmptyState
-                icon={<MessageCircle size={30} />}
+                icon={<OurlyChatHeartIcon size={32} active />}
                 title={`Say hello to ${partnerName}`}
                 subtitle="Send a message, snap a quick photo, or react to keep your private thread warm."
                 actionLabel="Quick Snap Photo"
@@ -260,7 +257,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
             className="p-2.5 rounded-full cursor-pointer hover:opacity-80"
             style={{ color: 'var(--primary)' }}
           >
-            <Camera size={22} />
+            <OurlyCameraIcon size={22} />
           </button>
           <button
             type="button"
@@ -269,7 +266,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
             className="p-2.5 rounded-full cursor-pointer hover:opacity-80"
             style={{ color: 'var(--on-surface-variant)' }}
           >
-            <ImageIcon size={22} />
+            <OurlyMemoriesAlbumIcon size={22} />
           </button>
           <input
             type="text"
@@ -295,7 +292,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
               color: 'var(--on-primary)',
             }}
           >
-            <Send size={18} />
+            <OurlySendIcon size={18} />
           </button>
         </div>
       </div>

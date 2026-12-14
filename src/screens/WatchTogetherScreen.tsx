@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
-  ListChecks,
   Pause,
   PauseCircle,
   Play,
@@ -9,6 +8,7 @@ import {
   RotateCcw,
   Trash2,
 } from 'lucide-react';
+import { OurlyBucketListIcon } from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import {
@@ -220,7 +220,7 @@ export const WatchTogetherScreen: React.FC<{
             <div className="mt-3">
               {activities.length === 0 ? (
                 <OurlyEmptyState
-                  icon={<ListChecks size={30} />}
+                  icon={<OurlyBucketListIcon size={32} />}
                   title="Your bucket list is open"
                   subtitle="Collect shows to watch, recipes to cook, and cozy dates to check off together."
                 />

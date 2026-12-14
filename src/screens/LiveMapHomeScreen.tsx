@@ -1,17 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
+import { ChevronRight, Clock, RefreshCw } from 'lucide-react';
 import {
-  Bell,
-  Camera,
-  ChevronRight,
-  Clock,
-  Crosshair,
-  Layers,
-  LocateFixed,
-  RefreshCw,
-  Settings,
-} from 'lucide-react';
+  OurlyBellIcon,
+  OurlyCameraIcon,
+  OurlyGpsIcon,
+  OurlyLayersIcon,
+  OurlySettingsIcon,
+} from '../components/OurlyIcons';
 import { ourlyRepository } from '../data/ourlyRepository';
 import { useOurly } from '../context/OurlyContext';
 import {
@@ -125,6 +122,9 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
+  const mapLoadedRef = useRef(false);
+  const appliedStyleUrlRef = useRef<string | null>(null);
+  const pendingStyleUrlRef = useRef<string | null>(null);
   const dragRef = useRef<{ active: boolean; lastX: number; lastY: number }>({
     active: false,
     lastX: 0,
@@ -145,30 +145,39 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
 
   const myLocRef = useRef<PartnerLocation | null>(myLoc);
   const partnerLocRef = useRef<PartnerLocation | null>(partnerLoc);
+  const coastalStyleRef = useRef(coastalStyle);
+  const resolvedDarkRef = useRef(resolvedDark);
   myLocRef.current = myLoc;
   partnerLocRef.current = partnerLoc;
+  coastalStyleRef.current = coastalStyle;
+  resolvedDarkRef.current = resolvedDark;
 
   const syncPinsFromMap = useCallback(() => {
     const map = mapRef.current;
     if (!map) return;
-    const a = myLocRef.current;
-    const b = partnerLocRef.current;
-    const myProj = a ? map.project([a.lng, a.lat]) : null;
-    const partnerProj = b ? map.project([b.lng, b.lat]) : null;
-    setScreenPins({
-      myPos: myProj ? { x: myProj.x, y: myProj.y } : null,
-      partnerPos: partnerProj ? { x: partnerProj.x, y: partnerProj.y } : null,
-    });
+    try {
+      const a = myLocRef.current;
+      const b = partnerLocRef.current;
+      const myProj = a ? map.project([a.lng, a.lat]) : null;
+      const partnerProj = b ? map.project([b.lng, b.lat]) : null;
+      setScreenPins({
+        myPos: myProj ? { x: myProj.x, y: myProj.y } : null,
+        partnerPos: partnerProj ? { x: partnerProj.x, y: partnerProj.y } : null,
+      });
+    } catch {
+      // Map may be mid-disposal
+    }
   }, []);
 
-  const syncArcLayer = useCallback(
-    (map: mapboxgl.Map) => {
+  const syncArcLayer = useCallback((map: mapboxgl.Map) => {
+    try {
+      if (!map.isStyleLoaded()) return;
       const data = buildCurvedArcGeoJson(myLocRef.current, partnerLocRef.current);
-      const lineColor = coastalStyle
-        ? resolvedDark
+      const lineColor = coastalStyleRef.current
+        ? resolvedDarkRef.current
           ? '#A78BFA'
           : '#8A6CF5'
-        : resolvedDark
+        : resolvedDarkRef.current
           ? '#E88B9E'
           : '#B84A62';
 
@@ -199,30 +208,35 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
           'line-dasharray': [2.2, 2.2],
         },
       });
-    },
-    [coastalStyle, resolvedDark],
-  );
+    } catch {
+      // Style may still be transitioning
+    }
+  }, []);
 
   const fitMapToPins = useCallback((animate = true) => {
     const map = mapRef.current;
     if (!map) return;
-    const a = myLocRef.current;
-    const b = partnerLocRef.current;
-    if (a && b) {
-      const bounds = new mapboxgl.LngLatBounds([a.lng, a.lat], [a.lng, a.lat]);
-      bounds.extend([b.lng, b.lat]);
-      map.fitBounds(bounds, {
-        padding: { top: 130, bottom: 130, left: 72, right: 86 },
-        maxZoom: 13,
-        duration: animate ? 850 : 0,
-      });
-    } else if (a || b) {
-      const target = (a ?? b)!;
-      map.flyTo({
-        center: [target.lng, target.lat],
-        zoom: 12,
-        duration: animate ? 850 : 0,
-      });
+    try {
+      const a = myLocRef.current;
+      const b = partnerLocRef.current;
+      if (a && b) {
+        const bounds = new mapboxgl.LngLatBounds([a.lng, a.lat], [a.lng, a.lat]);
+        bounds.extend([b.lng, b.lat]);
+        map.fitBounds(bounds, {
+          padding: { top: 130, bottom: 130, left: 72, right: 86 },
+          maxZoom: 13,
+          duration: animate ? 850 : 0,
+        });
+      } else if (a || b) {
+        const target = (a ?? b)!;
+        map.flyTo({
+          center: [target.lng, target.lat],
+          zoom: 12,
+          duration: animate ? 850 : 0,
+        });
+      }
+    } catch {
+      // Ignore if map is disposing
     }
   }, []);
 
@@ -232,7 +246,13 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
     if (!el) return;
     const update = () => {
       setSize({ width: el.clientWidth, height: el.clientHeight });
-      mapRef.current?.resize();
+      if (mapRef.current && mapLoadedRef.current) {
+        try {
+          mapRef.current.resize();
+        } catch {
+          // Ignore resize if disposing
+        }
+      }
       syncPinsFromMap();
     };
     update();
@@ -241,74 +261,153 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
     return () => ro.disconnect();
   }, [syncPinsFromMap]);
 
-  // Initialize Mapbox GL instance
+  // Initialize Mapbox GL instance (deferred by 1 frame to avoid React StrictMode mid-fetch removal)
   useEffect(() => {
-    if (!useMapbox || !mapContainerRef.current) return;
+    if (!useMapbox) return;
 
-    try {
-      mapboxgl.accessToken = mapboxToken;
-      const initialCenter: [number, number] = myLocRef.current
-        ? [myLocRef.current.lng, myLocRef.current.lat]
-        : partnerLocRef.current
-          ? [partnerLocRef.current.lng, partnerLocRef.current.lat]
-          : [122.9509, 10.6765];
+    let cancelled = false;
+    let map: mapboxgl.Map | null = null;
+    let removeRequested = false;
+    let removed = false;
 
-      const map = new mapboxgl.Map({
-        container: mapContainerRef.current,
-        style: getMapboxStyleUrl(coastalStyle, resolvedDark),
-        center: initialCenter,
-        zoom: myLocRef.current || partnerLocRef.current ? 11 : 4.5,
-        attributionControl: false,
-      });
-      mapRef.current = map;
+    const safelyRemoveMap = (instance: mapboxgl.Map) => {
+      if (removed) return;
+      removed = true;
+      try {
+        instance.remove();
+      } catch {
+        // Ignore internal Mapbox cleanup errors
+      }
+    };
 
-      map.on('load', () => {
-        syncArcLayer(map);
-        fitMapToPins(false);
-        syncPinsFromMap();
-      });
+    const applyPendingStyleIfNeeded = (instance: mapboxgl.Map) => {
+      const queued = pendingStyleUrlRef.current;
+      if (queued && queued !== appliedStyleUrlRef.current && !removed) {
+        pendingStyleUrlRef.current = null;
+        appliedStyleUrlRef.current = queued;
+        mapLoadedRef.current = false;
+        instance.setStyle(queued);
+      }
+    };
 
-      map.on('style.load', () => {
-        syncArcLayer(map);
-        syncPinsFromMap();
-      });
+    const rafId = window.requestAnimationFrame(() => {
+      const container = mapContainerRef.current;
+      if (cancelled || !container) return;
 
-      map.on('move', syncPinsFromMap);
-      map.on('zoom', syncPinsFromMap);
-      map.on('resize', syncPinsFromMap);
-      map.on('error', (e) => {
-        if (e.error && /unauthorized|token|webgl/i.test(e.error.message)) {
-          setMapboxFailed(true);
+      try {
+        container.innerHTML = '';
+        mapboxgl.accessToken = mapboxToken;
+        const initialStyleUrl = getMapboxStyleUrl(
+          coastalStyleRef.current,
+          resolvedDarkRef.current,
+        );
+        const initialCenter: [number, number] = myLocRef.current
+          ? [myLocRef.current.lng, myLocRef.current.lat]
+          : partnerLocRef.current
+            ? [partnerLocRef.current.lng, partnerLocRef.current.lat]
+            : [122.9509, 10.6765];
+
+        appliedStyleUrlRef.current = initialStyleUrl;
+        pendingStyleUrlRef.current = null;
+        mapLoadedRef.current = false;
+
+        map = new mapboxgl.Map({
+          container,
+          style: initialStyleUrl,
+          center: initialCenter,
+          zoom: myLocRef.current || partnerLocRef.current ? 11 : 4.5,
+          attributionControl: false,
+        });
+        mapRef.current = map;
+
+        const instance = map;
+
+        instance.on('load', () => {
+          mapLoadedRef.current = true;
+          if (removeRequested || cancelled) {
+            safelyRemoveMap(instance);
+            return;
+          }
+          syncArcLayer(instance);
+          fitMapToPins(false);
+          syncPinsFromMap();
+          applyPendingStyleIfNeeded(instance);
+        });
+
+        instance.on('style.load', () => {
+          if (removeRequested || cancelled) return;
+          syncArcLayer(instance);
+          syncPinsFromMap();
+        });
+
+        instance.on('idle', () => {
+          mapLoadedRef.current = true;
+          if (removeRequested || cancelled) {
+            safelyRemoveMap(instance);
+            return;
+          }
+          applyPendingStyleIfNeeded(instance);
+        });
+
+        instance.on('move', () => {
+          if (!cancelled && !removeRequested) syncPinsFromMap();
+        });
+        instance.on('zoom', () => {
+          if (!cancelled && !removeRequested) syncPinsFromMap();
+        });
+        instance.on('resize', () => {
+          if (!cancelled && !removeRequested) syncPinsFromMap();
+        });
+        instance.on('error', (e) => {
+          if (e.error && /unauthorized|token|webgl/i.test(e.error.message)) {
+            setMapboxFailed(true);
+          }
+        });
+      } catch {
+        setMapboxFailed(true);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+      const instance = map;
+      mapRef.current = null;
+      appliedStyleUrlRef.current = null;
+      pendingStyleUrlRef.current = null;
+      if (instance) {
+        if (mapLoadedRef.current) {
+          mapLoadedRef.current = false;
+          safelyRemoveMap(instance);
+        } else {
+          // Defer removal until full load/idle settles so Mapbox GL v3 does not throw on torn-down painter/images
+          removeRequested = true;
         }
-      });
+      }
+    };
+  }, [useMapbox, mapboxToken, syncArcLayer, fitMapToPins, syncPinsFromMap]);
 
-      return () => {
-        map.remove();
-        mapRef.current = null;
-      };
-    } catch {
-      setMapboxFailed(true);
-      return;
-    }
-    // Only recreate map instance if token availability changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [useMapbox, mapboxToken]);
-
-  // Switch Mapbox style when layer toggle or dark theme changes
+  // Switch Mapbox style only when layer toggle or dark theme actually changes
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !useMapbox) return;
-    map.setStyle(getMapboxStyleUrl(coastalStyle, resolvedDark));
+    const nextStyleUrl = getMapboxStyleUrl(coastalStyle, resolvedDark);
+    if (appliedStyleUrlRef.current === nextStyleUrl) return;
+    if (!mapLoadedRef.current) {
+      pendingStyleUrlRef.current = nextStyleUrl;
+      return;
+    }
+    appliedStyleUrlRef.current = nextStyleUrl;
+    mapLoadedRef.current = false;
+    map.setStyle(nextStyleUrl);
   }, [coastalStyle, resolvedDark, useMapbox]);
 
   // Update arc & pins whenever partner coordinates change
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !useMapbox) return;
-    if (map.isStyleLoaded()) {
-      syncArcLayer(map);
-      syncPinsFromMap();
-    }
+    if (!map || !useMapbox || !mapLoadedRef.current) return;
+    syncArcLayer(map);
+    syncPinsFromMap();
   }, [
     myLoc?.lat,
     myLoc?.lng,
@@ -470,7 +569,7 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
           <div className="w-full max-w-[360px] pointer-events-auto">
             <EditorialCard className="text-center shadow-lg">
               <div className="flex flex-col items-center">
-                <LocateFixed size={36} style={{ color: 'var(--primary)' }} />
+                <OurlyGpsIcon size={38} locked style={{ color: 'var(--primary)' }} />
                 <h2 className="font-editorial text-[20px] font-semibold mt-3">
                   Share your live GPS spot
                 </h2>
@@ -489,7 +588,7 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
                     color: 'var(--on-primary)',
                   }}
                 >
-                  <Crosshair size={18} />
+                  <OurlyGpsIcon size={18} />
                   <span>Enable Live GPS</span>
                 </button>
               </div>
@@ -502,7 +601,7 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
       <div className="absolute top-0 left-0 right-0 px-4 pt-3.5 flex items-center justify-between pointer-events-none z-20">
         <div className="pointer-events-auto">
           <FloatingCircleButton
-            icon={<Settings size={21} />}
+            icon={<OurlySettingsIcon size={21} />}
             tooltip="Settings"
             onClick={onOpenSettings}
           />
@@ -527,7 +626,7 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
 
         <div className="pointer-events-auto">
           <FloatingCircleButton
-            icon={<Bell size={21} />}
+            icon={<OurlyBellIcon size={21} />}
             tooltip="Notifications"
             badgeCount={unreadCount}
             onClick={onOpenNotifications}
@@ -569,17 +668,15 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
             color: 'var(--on-primary)',
           }}
         >
-          <Camera size={24} />
+          <OurlyCameraIcon size={24} />
         </button>
 
         <FloatingCircleButton
           icon={
             syncingGps ? (
               <RefreshCw size={20} className="animate-spin" />
-            ) : hasGpsPermission ? (
-              <LocateFixed size={20} />
             ) : (
-              <Crosshair size={20} />
+              <OurlyGpsIcon size={21} locked={hasGpsPermission} />
             )
           }
           tooltip="Recenter & Sync GPS"
@@ -591,7 +688,7 @@ export const LiveMapHomeScreen: React.FC<LiveMapHomeScreenProps> = ({
         />
 
         <FloatingCircleButton
-          icon={<Layers size={20} />}
+          icon={<OurlyLayersIcon size={21} />}
           tooltip={
             coastalStyle ? 'Switch to Warm Editorial map' : 'Switch to Coastal Atlas map'
           }
