@@ -1,0 +1,11 @@
+{
+  "name": "Ourly",
+  "description": "A private warm editorial space for two partners — live GPS distance map, chat, shared plans, love notes, keepsake memories, Watch Together, and AI companion.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

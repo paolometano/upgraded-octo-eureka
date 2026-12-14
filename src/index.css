@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'PlayfairDisplay';
+  src: url('/assets/fonts/playfair_display.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PlusJakartaSans';
+  src: url('/assets/fonts/plus_jakarta_sans.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg-scaffold: #FAF6F2;
+  --primary: #B84A62;
+  --on-primary: #FFFFFF;
+  --primary-container: #FADCE2;
+  --on-primary-container: #42101E;
+  --secondary: #8F6A58;
+  --on-secondary: #FFFFFF;
+  --secondary-container: #F2E3DA;
+  --on-secondary-container: #342219;
+  --tertiary: #5F7A68;
+  --on-tertiary: #FFFFFF;
+  --tertiary-container: #E1ECE4;
+  --on-tertiary-container: #1A3022;
+  --error: #B83B3B;
+  --on-error: #FFFFFF;
+  --error-container: #F9DEDC;
+  --on-error-container: #410E0B;
+  --surface: #FFFDFB;
+  --on-surface: #261C20;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low: #FAF6F2;
+  --surface-container: #F5EEE9;
+  --surface-container-high: #F2E9E4;
+  --surface-container-highest: #ECE0D9;
+  --on-surface-variant: #6E5B62;
+  --outline: #E4D6CF;
+  --outline-variant: #EDE2DC;
+  --note-blush: #FDF0F2;
+  --note-sand: #FAF2E8;
+  --note-sage: #EEF4F0;
+  --note-cream: #FBF7EE;
+  --map-water-coastal: #8BD8F2;
+  --map-land-coastal: #C8EED4;
+  --map-land-stroke-coastal: #8CC5A3;
+  --map-water-editorial: #F3E9E2;
+  --map-land-editorial: #FFFBF8;
+  --map-land-stroke-editorial: #E0CFC5;
+  --accent-ribbon-border: #F5A7C4;
+  --accent-ribbon-glow: #FFF2F7;
+  --gps-pulse: #8A6CF5;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg-scaffold: #171215;
+  --primary: #E88B9E;
+  --on-primary: #45101F;
+  --primary-container: #532533;
+  --on-primary-container: #FFD9E1;
+  --secondary: #D6B4A3;
+  --on-secondary: #392319;
+  --secondary-container: #43312A;
+  --on-secondary-container: #F5DFD3;
+  --tertiary: #9EC0A9;
+  --on-tertiary: #15301F;
+  --tertiary-container: #263B2D;
+  --on-tertiary-container: #CDE5D4;
+  --error: #F28B82;
+  --on-error: #601410;
+  --error-container: #5E1F1D;
+  --on-error-container: #F9DEDC;
+  --surface: #221B1F;
+  --on-surface: #F5ECEE;
+  --surface-container-lowest: #171215;
+  --surface-container-low: #1D171A;
+  --surface-container: #261E23;
+  --surface-container-high: #2E242A;
+  --surface-container-highest: #382C33;
+  --on-surface-variant: #B8A3AA;
+  --outline: #473740;
+  --outline-variant: #34282F;
+  --note-blush: #332127;
+  --note-sand: #302620;
+  --note-sage: #212E27;
+  --note-cream: #2D2821;
+  --map-water-coastal: #1A3A4A;
+  --map-land-coastal: #234538;
+  --map-land-stroke-coastal: #356352;
+  --map-water-editorial: #1E171B;
+  --map-land-editorial: #2A2126;
+  --map-land-stroke-editorial: #473740;
+  --accent-ribbon-border: #E88B9E;
+  --accent-ribbon-glow: #38202A;
+  --gps-pulse: #A78BFA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-scaffold);
+  color: var(--on-surface);
+  font-family: 'PlusJakartaSans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: 'PlayfairDisplay', Georgia, serif;
+}
+
+.ourly-input {
+  width: 100%;
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline);
+  border-radius: 18px;
+  padding: 13px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.ourly-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.ourly-input::placeholder {
+  color: var(--on-surface-variant);
+  opacity: 0.78;
+}
+
+@keyframes gpsPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.38;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-gps-pulse {
+  animation: gpsPulseRing 2.2s ease-out infinite;
+}
